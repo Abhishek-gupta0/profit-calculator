@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Profit Loss Calculator</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background: #fff;
+      padding: 25px;
+      border-radius: 15px;
+      width: 320px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 5px #667eea;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #667eea;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #5a67d8;
+    }
+
+    .result {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+
+    .profit {
+      background: #e6fffa;
+      color: green;
+    }
+
+    .loss {
+      background: #ffe6e6;
+      color: red;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>💰 Profit / Loss Calculator</h2>
+
+  <input type="number" id="p1" placeholder="Person 1 Investment">
+  <input type="number" id="p2" placeholder="Person 2 Investment">
+  <input type="number" id="p3" placeholder="Person 3 Investment">
+
+  <input type="number" id="total" placeholder="Total Profit (+) / Loss (-)">
+
+  <button onclick="calculate()">Calculate</button>
+
+  <div id="output" class="result"></div>
+</div>
+
+<script>
+function calculate() {
+  let p1 = parseFloat(document.getElementById("p1").value) || 0;
+  let p2 = parseFloat(document.getElementById("p2").value) || 0;
+  let p3 = parseFloat(document.getElementById("p3").value) || 0;
+  let total = parseFloat(document.getElementById("total").value) || 0;
+
+  let totalInvestment = p1 + p2 + p3;
+
+  if (totalInvestment === 0) {
+    document.getElementById("output").innerHTML = "⚠️ Enter valid investments!";
+    return;
+  }
+
+  let s1 = (p1 / totalInvestment) * total;
+  let s2 = (p2 / totalInvestment) * total;
+  let s3 = (p3 / totalInvestment) * total;
+
+  let resultBox = document.getElementById("output");
+
+  resultBox.innerHTML = `
+    Person 1: ₹${s1.toFixed(2)} <br>
+    Person 2: ₹${s2.toFixed(2)} <br>
+    Person 3: ₹${s3.toFixed(2)}
+  `;
+
+  // Apply color based on profit/loss
+  if (total >= 0) {
+    resultBox.className = "result profit";
+  } else {
+    resultBox.className = "result loss";
+  }
+}
+</script>
+
+</body>
+</html>
